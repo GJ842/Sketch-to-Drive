@@ -1,0 +1,48 @@
+# Implementation Plan: Sketch-to-Drive
+
+## Goal Description
+Build an interactive ML application where users draw dynamic 2D tracks and an AI agent navigates them in real-time. The project demonstrates a bridge between Computer Vision and Autonomous Control Systems using Pygame and PyTorch.
+
+## User Review Required
+Please review the proposed architecture and tech stack to confirm it meets your expectations based on the project documents. Once approved, I will begin implementing Phase 1 (Pygame environment and basic physics).
+
+## Proposed Architecture
+
+Our implementation will follow the Technical Architecture guidelines:
+- **Language**: Python 3.10+
+- **Simulation/UI**: Pygame (for real-time input and 2D rendering)
+- **ML Framework**: PyTorch (for neural network and training)
+- **Data/Math**: NumPy
+
+### Components
+
+#### [NEW] `main.py`
+The entry point of the Pygame application. It handles the game loop, user events (drawing paths, keypresses), HUD rendering, and orchestrates the car and sensors interactions.
+
+#### [NEW] `car.py`
+Contains the `Car` class, handling 2D kinematics (position, velocity, rotation) and keeping track of its state within the environment constraints.
+
+#### [NEW] `sensors.py`
+Contains logic for ray-casting. It calculates distances from the car to the nearest "white" pixels (off-road boundaries) using basic vector math/Pygame collision logic.
+
+#### [NEW] `data_collector.py`
+Records state data (the 5 continuous sensor inputs) and the user's discrete/continuous steering actions. It outputs to a CSV file for Behavioral Cloning training.
+
+#### [NEW] `model.py`
+Defines the PyTorch architecture (3-layer Feedforward NN), handling the forward pass from the 5-element input array to the predicted steering output.
+
+#### [NEW] `train.py`
+The script used to load the recorded CSV dataset, instantiate the model, run the training loop for a specified number of epochs, and save the resulting `.pth` model weights.
+
+## Verification Plan
+
+### Automated Tests
+*N/A for V1. The visual and interactive nature of the MVP requires manual verification rather than unit tests.*
+
+### Manual Verification
+1. **Drawing**: Launch the app, verify the mouse draws continuous black lines and 'C' clears the canvas.
+2. **Manual Driving**: Drive the car using arrow keys; verify it moves smoothly.
+3. **Sensors**: Verify 5 rays project from the car and visually shorten correctly when hitting white track boundaries.
+4. **Data Collection**: Drive the car to collect data; verify a non-empty CSV is generated.
+5. **Training**: Run `python train.py`; verify it completes 10 epochs and saves a `.pth` model file without errors.
+6. **AI Driving**: Load the trained model into the Pygame window, press an Auto key (e.g. 'A'), and verify the model assumes control and steering based on real-time sensor inputs.

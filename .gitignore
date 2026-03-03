@@ -1,0 +1,17 @@
+# Environments
+venv/
+env/
+.env
+.venv
+__pycache__/
+
+# Output files
+drive_net.pth
+training_data.csv
+
+# macOS
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
